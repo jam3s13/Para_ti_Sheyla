@@ -16,3 +16,5 @@ Opciones de vista (bloque CONFIGURA AQUÍ de `index.html`):
 - `giroAutomatico`, `esperaGiro`, `velocidadGiro`: giro solo (o desactivado)
 - `soplarAlTocar`: false = tocar la rosa no la altera
 - Botón "Frente" o doble toque: vuelve a la vista frontal
+- `petalosCaen`, `cantidadPetalos`: pétalos que caen alrededor de la rosa
+- `chispasAlTocar`: chispas que siguen el dedo o el mouse (no alteran la rosa)
