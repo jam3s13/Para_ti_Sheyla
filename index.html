@@ -2,8 +2,19 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Una rosa para ti</title>
-<meta name="claude:search" content="Página dedicatoria con una rosa roja neón hecha de partículas que se ordenan y laten lentamente. Pide una fecha (día y mes) para abrir, reproduce música ambiental y muestra un mensaje. Se puede girar, acercar y tocar para dispersar las partículas.">
+<title>Hay algo para ti 🌹</title>
+<meta name="description" content="Toca para abrir una sorpresa hecha de muchas partículas.">
+<!-- Vista previa al compartir el link (WhatsApp, Telegram, Facebook...). Cambia TU_USUARIO y TU_REPO si renombras el repositorio. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hay algo para ti 🌹">
+<meta property="og:description" content="Toca para abrir una sorpresa hecha de muchas partículas.">
+<meta property="og:image" content="https://jam3s13.github.io/Proyect_rose/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jam3s13.github.io/Proyect_rose/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#050003">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B9%3C/text%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--red:#ff2a3c;--ink:#ffe6e8}
@@ -51,16 +62,16 @@ button{padding:12px 34px;border-radius:24px;border:1px solid var(--red);backgrou
 // ====== CONFIGURA AQUÍ ======
 const CFG={
   dia:4, mes:3,                 // CLAVE: día y mes que debe escribir la persona
-  para:"Para la Lobita",                // NOMBRE / encabezado (ej: "Para María")
+  para:"Para ti",                // NOMBRE / encabezado (ej: "Para María")
   mensaje:"Cada pétalo de esta rosa guarda algo de lo que siento por ti.",  // TEXTO principal
   firma:"Con cariño",            // firma final (ej: "Con amor, Carlos")
-  musica:"musica.mp3",                     // "" = música suave generada por código; o el nombre de tu archivo, ej: "musica.mp3"
-  colorFollaje:'#1faa4b',             // color del TALLO y las HOJAS. null = rojo original; ej: "#1faa4b" (verde)
+  musica:"musica1.mp3",                     // "" = música suave generada por código; o el nombre de tu archivo, ej: "musica.mp3"
+  colorFollaje:"#1faa4b",             // color del TALLO y las HOJAS. null = rojo original; ej: "#1faa4b" (verde)
   colorFlor:null,                // color de la FLOR. null = rojo original; ej: "#ff4fa0" (rosa)
   anguloInicial:0,               // desde dónde se ve al abrir, en grados. 0 = de FRENTE; 40 = un poco de lado
   giroAutomatico:true,           // true = gira sola despacio; false = se queda quieta hasta que la muevas
-  esperaGiro:1,                  // segundos que espera, ya formada la rosa, antes de empezar a girar sola
-  velocidadGiro:2,             // velocidad del giro automático (0.3 = lento, 1.5 = rápido)
+  esperaGiro:0.5,                  // segundos que espera, ya formada la rosa, antes de empezar a girar sola
+  velocidadGiro:2.5,             // velocidad del giro automático (0.3 = lento, 1.5 = rápido)
   soplarAlTocar:true,            // true = al tocar la rosa se dispersan las partículas; false = la rosa no se altera
   petalosCaen:true,              // pétalos que caen despacio alrededor de la rosa
   cantidadPetalos:26,            // cuántos pétalos a la vez (en celular se usan menos)
