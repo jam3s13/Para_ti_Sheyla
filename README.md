@@ -18,3 +18,17 @@ Opciones de vista (bloque CONFIGURA AQUÍ de `index.html`):
 - Botón "Frente" o doble toque: vuelve a la vista frontal
 - `petalosCaen`, `cantidadPetalos`: pétalos que caen alrededor de la rosa
 - `chispasAlTocar`: chispas que siguen el dedo o el mouse (no alteran la rosa)
+
+Vista previa del link (WhatsApp): `preview.jpg` + las etiquetas `og:` al inicio de `index.html`.
+Si renombras el repositorio, cambia la dirección en `og:image` y `og:url`.
+
+Ciclo de figuras (rosa → corazón → nombre), en `CONFIGURA AQUÍ`:
+- `ciclo`, `figuras`: activar el ciclo y el orden (ej. ["corazon","nombre"])
+- `duracionFigura`, `duracionTransicion`: segundos de cada figura y de la transición
+- `nombre`: nombre que se forma (letra cursiva)
+- `mensajeCorazon`, `mensajeNombre`: frase de cada figura (la de la rosa es `mensaje`)
+- `colorCorazon`, `colorNombre`: null = rojo
+Archivo nuevo: `fuente-nombre.js` (tipografía cursiva, no editar).
+
+Ángulos de inicio (en `CONFIGURA AQUÍ`): `anguloInicial` (rosa), `anguloCorazon`, `anguloNombre`, y `reorientarCamara`.
+`grosorCorazon` ajusta el volumen del corazón. Archivo nuevo: `corazon-datos.js` (forma del corazón, no editar).

@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <title>Hay algo para ti 🌹</title>
-<meta name="description" content="Toca para abrir una sorpresa hecha de muchas partículas.">
+<meta name="description" content="Toca para abrir una sorpresa hecha de partículas.">
 <!-- Vista previa al compartir el link (WhatsApp, Telegram, Facebook...). Cambia TU_USUARIO y TU_REPO si renombras el repositorio. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hay algo para ti 🌹">
-<meta property="og:description" content="Toca para abrir una sorpresa hecha de muchas partículas.">
-<meta property="og:image" content="https://jam3s13.github.io/para_ti_Sheyla/preview.jpg">
+<meta property="og:description" content="Toca para abrir una sorpresa hecha de partículas.">
+<meta property="og:image" content="https://jam3s13.github.io/Proyect_rose/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://jam3s13.github.io/para_ti_Sheyla/">
+<meta property="og:url" content="https://jam3s13.github.io/Proyect_rose/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050003">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B9%3C/text%3E%3C/svg%3E">
@@ -34,9 +34,9 @@ button{padding:12px 34px;border-radius:24px;border:1px solid var(--red);backgrou
 @keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
 #msg{position:fixed;left:0;right:0;bottom:calc(28px + env(safe-area-inset-bottom,0px));text-align:center;padding:0 24px;z-index:2;pointer-events:none;text-shadow:0 0 14px #ff2a3c}
 #to{font-size:13px;letter-spacing:4px;text-transform:uppercase;opacity:.8;min-height:18px}
-#txt{font-size:20px;line-height:1.45;margin:8px auto;max-width:460px;min-height:60px}
+#txt{transition:opacity .6s;font-size:20px;line-height:1.45;margin:8px auto;max-width:460px;min-height:60px}
 #sig{font-style:italic;opacity:.85;min-height:20px}
-#hint{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font-size:12px;opacity:0;transition:opacity 1.5s;z-index:2;pointer-events:none}
+#hint{position:fixed;top:calc(62px + env(safe-area-inset-top,0px));left:0;right:0;text-align:center;font-size:12px;opacity:0;transition:opacity 1.5s;z-index:2;pointer-events:none}
 #front{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:12px;z-index:6;padding:6px 12px;font-size:14px;border-radius:18px;display:none;box-shadow:none;background:#0008}
 #mute{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:12px;z-index:6;padding:6px 10px;font-size:18px;border-radius:18px;display:none;box-shadow:none;background:#0008}
 </style>
@@ -58,6 +58,8 @@ button{padding:12px 34px;border-radius:24px;border:1px solid var(--red);backgrou
 <script src="libs/three.min.js"></script>
 <script src="libs/OrbitControls.js"></script>
 <script src="rosa-datos.js"></script>
+<script src="fuente-nombre.js"></script>
+<script src="corazon-datos.js"></script>
 <script>
 // ====== CONFIGURA AQUÍ ======
 const CFG={
@@ -68,14 +70,28 @@ const CFG={
   musica:"musica1.mp3",                     // "" = música suave generada por código; o el nombre de tu archivo, ej: "musica.mp3"
   colorFollaje:"#1faa4b",             // color del TALLO y las HOJAS. null = rojo original; ej: "#1faa4b" (verde)
   colorFlor:null,                // color de la FLOR. null = rojo original; ej: "#ff4fa0" (rosa)
-  anguloInicial:0,               // desde dónde se ve al abrir, en grados. 0 = de FRENTE; 40 = un poco de lado
+  anguloInicial:0,               // ÁNGULO DE LA ROSA al formarse, en grados. 0 = de FRENTE; 40 = un poco de lado (negativo = del otro lado)
+  anguloCorazon:0,              // ÁNGULO DEL CORAZÓN al formarse, en grados (0 = de frente; 25-35 deja ver su volumen)
+  anguloNombre:0,                // ÁNGULO DEL NOMBRE al formarse, en grados (0 = de frente, para leerlo bien)
+  reorientarCamara:true,         // true = en cada cambio de figura la cámara gira suave a su ángulo; false = no mueve la cámara
+  grosorCorazon:0.7,               // grosor (volumen) del corazón: 0.7 más plano, 1.3 más inflado
   giroAutomatico:true,           // true = gira sola despacio; false = se queda quieta hasta que la muevas
-  esperaGiro:0.5,                  // segundos que espera, ya formada la rosa, antes de empezar a girar sola
-  velocidadGiro:2.5,             // velocidad del giro automático (0.3 = lento, 1.5 = rápido)
+  esperaGiro:1,                  // segundos que espera, ya formada la rosa, antes de empezar a girar sola
+  velocidadGiro:1.5,             // velocidad del giro automático (0.3 = lento, 1.5 = rápido)
   soplarAlTocar:true,            // true = al tocar la rosa se dispersan las partículas; false = la rosa no se altera
   petalosCaen:true,              // pétalos que caen despacio alrededor de la rosa
   cantidadPetalos:26,            // cuántos pétalos a la vez (en celular se usan menos)
-  chispasAlTocar:true            // chispas de luz que siguen el dedo o el mouse (no alteran la rosa)
+  chispasAlTocar:true,           // chispas de luz que siguen el dedo o el mouse (no alteran la rosa)
+  // --- Ciclo de figuras: las partículas se desordenan y forman la siguiente figura ---
+  ciclo:true,                    // true = cambia de figura solo; false = se queda en la primera
+  figuras:["rosa","corazon","nombre"],  // orden del ciclo. Puedes quitar o reordenar (ej: ["corazon","nombre"])
+  duracionFigura:20,             // segundos que se queda cada figura formada
+  duracionTransicion:8,          // segundos que tardan en desordenarse y formar la siguiente
+  nombre:"Sheyla",               // NOMBRE que se forma con partículas (letra cursiva)
+  mensajeCorazon:"Mi corazón late por ti.",              // frase mientras se ve el corazón
+  mensajeNombre:"Este nombre lo escribo con cariño.",    // frase mientras se ve el nombre
+  colorCorazon:null,             // null = rojo original; ej: "#ff4fa0"
+  colorNombre:null               // null = rojo original; ej: "#ff7a90"
 };
 // ============================
 
@@ -110,13 +126,70 @@ curSz=1;curN=[0,0,0];// Polvo luminoso
 for(let i=0;i<ND;i++){const p=[(Math.random()-.5)*8,Math.random()*8-6,(Math.random()-.5)*6];add(p,0.9,[1,0.2,0.22],true);st[st.length-3]=p[0];st[st.length-2]=p[1];st[st.length-1]=p[2];}
 
 const N=pos.length;
+// ===== Figuras del ciclo: corazón 3D y nombre =====
+const FIGIDX={rosa:0,corazon:1,nombre:2};
+const FIGS=(CFG.figuras||['rosa']).map(n=>FIGIDX[n]).filter(v=>v!==undefined);
+if(!FIGS.length)FIGS.push(0);
+const idxS=[];for(let i=0;i<N;i++)if(!dust[i])idxS.push(i);
+const NSH=idxS.length,CYH=-2.6;
+const P1=new Float32Array(pos),P2=new Float32Array(pos),C1=new Float32Array(col),C2=new Float32Array(col),N1=new Float32Array(nrm),N2=new Float32Array(nrm);
+const SZ=new Float32Array(N*3),BR=new Float32Array(N*3);
+for(let i=0;i<N;i++){SZ[i*3]=SZ[i*3+1]=SZ[i*3+2]=szs[i];BR[i*3]=BR[i*3+1]=BR[i*3+2]=bri[i];}
+function genCorazon(){
+  const HQ=(()=>{const bn=atob(HEART_B64),u=new Uint8Array(bn.length);for(let i=0;i<bn.length;i++)u[i]=bn.charCodeAt(i);return u;})();
+  const NX=HEART_NX,NY=HEART_NY,dx=2*HEART_XR/(NX-1),dy=1/(NY-1),hm=HEART_HMAX,S=3.2,GR=CFG.grosorCorazon||1;
+  const hh=(i,j)=>(i<0||j<0||i>=NX||j>=NY)?0:HQ[j*NX+i]/255*hm;
+  const cells=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)if(HQ[j*NX+i]>0)cells.push(j*NX+i);
+  const cc=hex2(CFG.colorCorazon)||[1,0.1,0.16];
+  let k=0,guard=0;
+  while(k<NSH&&guard++<NSH*60){
+    const c=cells[Math.floor(Math.random()*cells.length)],i=c%NX,j=(c/NX)|0;
+    const gx=(hh(i+1,j)-hh(i-1,j))/(2*dx),gy=(hh(i,j+1)-hh(i,j-1))/(2*dy),sa=Math.sqrt(1+gx*gx+gy*gy);
+    if(Math.random()>sa/10)continue;                       // densidad pareja sobre la superficie
+    const sg=Math.random()<.5?1:-1,x=-HEART_XR+(i+Math.random()-.5)*dx,y=(j+Math.random()-.5)*dy,z=sg*hh(i,j)*GR;
+    const nl=Math.hypot(gx,gy,1/GR)||1,id=idxS[k++],o=id*3,v=.85+.3*Math.random();
+    P1[o]=x*S;P1[o+1]=CYH+(y-.46)*S;P1[o+2]=z*S;
+    N1[o]=-gx/nl;N1[o+1]=-gy/nl;N1[o+2]=sg/GR/nl;
+    C1[o]=cc[0]*v;C1[o+1]=cc[1]*v;C1[o+2]=cc[2]*v;
+    SZ[o+1]=.95;BR[o+1]=1.05;
+  }
+}
+function genNombre(){
+  const txt=(CFG.nombre||'').trim()||' ',W=1800,Hh=500;
+  const cv2=document.createElement('canvas');cv2.width=W;cv2.height=Hh;const cx=cv2.getContext('2d',{willReadFrequently:true});
+  const fam='"NombreCursiva","Apple Chancery","Brush Script MT",cursive';
+  let fs=320;cx.font=fs+'px '+fam;let w=cx.measureText(txt).width;
+  fs=Math.floor(fs*Math.min(1,1650/Math.max(w,1)));cx.font=fs+'px '+fam;w=cx.measureText(txt).width;
+  cx.fillStyle='#fff';cx.strokeStyle='#fff';cx.lineWidth=fs*0.018;cx.textBaseline='middle';cx.textAlign='center';
+  cx.fillText(txt,W/2,Hh/2);cx.strokeText(txt,W/2,Hh/2);
+  const im=cx.getImageData(0,0,W,Hh).data,px=[];
+  const al=(x,y)=>im[(y*W+x)*4+3];
+  for(let y=2;y<Hh-2;y++)for(let x=2;x<W-2;x++){if(al(x,y)>110){const ed=(al(x-2,y)<110||al(x+2,y)<110||al(x,y-2)<110||al(x,y+2)<110)?1:0;px.push(x,y,ed);}}
+  const np=px.length/3,sc=Math.min(3.4/Math.max(w,1),3.4/700),cc=hex2(CFG.colorNombre)||[1,0.12,0.2];
+  const nName=Math.floor(NSH*0.62);
+  for(let k=0;k<NSH;k++){
+    const i=idxS[k],o=i*3;N2[o]=N2[o+1]=N2[o+2]=0;
+    if(k<nName){
+      const j=Math.floor(Math.random()*np)*3,x=px[j]+Math.random()-.5,y=px[j+1]+Math.random()-.5,ed=px[j+2],hl=ed?.45:.05;
+      P2[o]=(x-W/2)*sc;P2[o+1]=CYH-(y-Hh/2)*sc;P2[o+2]=(Math.random()-.5)*.07;
+      C2[o]=cc[0]*(1-hl)+hl;C2[o+1]=cc[1]*(1-hl)+.62*hl;C2[o+2]=cc[2]*(1-hl)+.68*hl;
+      SZ[o+2]=ed?.6:.7;BR[o+2]=ed?1.3:.85;
+    }else{
+      P2[o]=(Math.random()-.5)*7.5;P2[o+1]=CYH+(Math.random()-.5)*3.4;P2[o+2]=(Math.random()-.5)*3;
+      C2[o]=cc[0];C2[o+1]=cc[1];C2[o+2]=cc[2];SZ[o+2]=.45;BR[o+2]=.3;
+    }
+  }
+}
+genCorazon();
+const fontReady=(async()=>{try{const ff=new FontFace('NombreCursiva','url(data:font/woff;base64,'+FONT_B64+')');await ff.load();document.fonts.add(ff);}catch(e){}})();
 const g=new THREE.BufferGeometry();
 g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(pos),3));
 g.setAttribute('aStart',new THREE.BufferAttribute(new Float32Array(st),3));
 g.setAttribute('aSeed',new THREE.BufferAttribute(new Float32Array(seed),1));
-g.setAttribute('aBright',new THREE.BufferAttribute(new Float32Array(bri),1));
 g.setAttribute('aDust',new THREE.BufferAttribute(new Float32Array(dust),1));
-g.setAttribute('aCol',new THREE.BufferAttribute(new Float32Array(col),3));g.setAttribute('aSz',new THREE.BufferAttribute(new Float32Array(szs),1));g.setAttribute('aN',new THREE.BufferAttribute(new Float32Array(nrm),3));
+g.setAttribute('aCol',new THREE.BufferAttribute(new Float32Array(col),3));g.setAttribute('aN',new THREE.BufferAttribute(new Float32Array(nrm),3));
+[['aP1',P1],['aP2',P2],['aC1',C1],['aC2',C2],['aN1',N1],['aN2',N2],['aSzs',SZ],['aBrs',BR]].forEach(a=>g.setAttribute(a[0],new THREE.BufferAttribute(a[1],3)));
+fontReady.then(()=>{genNombre();['aP2','aC2','aN2','aSzs','aBrs'].forEach(n=>g.attributes[n].needsUpdate=true);});
 
 const renderer=new THREE.WebGLRenderer({antialias:false,alpha:false});
 const dpr=Math.min(devicePixelRatio,2);renderer.setPixelRatio(dpr);renderer.setSize(innerWidth,innerHeight);
@@ -127,33 +200,49 @@ fit();addEventListener('resize',fit);
 const ctl=new THREE.OrbitControls(cam,renderer.domElement);
 ctl.target.set(0,-2.8,0);ctl.enableDamping=true;ctl.dampingFactor=0.06;ctl.enablePan=false;
 ctl.minDistance=3;ctl.maxDistance=16;ctl.autoRotate=false;ctl.autoRotateSpeed=CFG.velocidadGiro;ctl.minPolarAngle=0.9;ctl.maxPolarAngle=2.15;ctl.update();
-const ang0=CFG.anguloInicial*Math.PI/180;
+const ANG=[CFG.anguloInicial,CFG.anguloCorazon,CFG.anguloNombre].map(a=>(a||0)*Math.PI/180);
+const ang0=ANG[FIGS[0]];
 if(ang0){const sp0=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));sp0.theta=ang0;cam.position.setFromSpherical(sp0).add(ctl.target);ctl.update();}
 let idleT=null,rotOK=false;
-ctl.addEventListener('start',()=>{ctl.autoRotate=false;clearTimeout(idleT);});
+ctl.addEventListener('start',()=>{ctl.autoRotate=false;clearTimeout(idleT);ret=null;});
 ctl.addEventListener('end',()=>{clearTimeout(idleT);if(rotOK&&CFG.giroAutomatico)idleT=setTimeout(()=>{ctl.autoRotate=true;},6000);});
 let ret=null;
-function volverFrente(){ctl.autoRotate=false;clearTimeout(idleT);const sp=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));ret={f:sp,t:0,r:sp.radius};
-  idleT=setTimeout(()=>{if(rotOK&&CFG.giroAutomatico)ctl.autoRotate=true;},7000);}
+function volverFrente(th,dur,resume){ctl.autoRotate=false;clearTimeout(idleT);const sp=new THREE.Spherical().setFromVector3(cam.position.clone().sub(ctl.target));
+  ret={f:sp,t:0,r:sp.radius,th:(typeof th==='number'?th:ANG[FIGS[cy.cur]]),dur:dur||1.2};
+  idleT=setTimeout(()=>{if(rotOK&&CFG.giroAutomatico)ctl.autoRotate=true;},(resume||7000)+(dur||1.2)*1000);}
 
 const mat=new THREE.ShaderMaterial({
-  uniforms:{uP:{value:0},uT:{value:0},uBurst:{value:0},uSize:{value:mobile?18:16},uPix:{value:dpr},uD:{value:8}},
+  uniforms:{uP:{value:0},uT:{value:0},uBurst:{value:0},uSize:{value:mobile?18:16},uPix:{value:dpr},uD:{value:8},uM:{value:0},uFrom:{value:-1},uTo:{value:FIGS[0]},uCy:{value:0}},
   transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
-  vertexShader:`attribute vec3 aStart;attribute vec3 aN;attribute vec3 aCol;attribute float aSeed,aBright,aDust,aSz;
-  uniform float uP,uT,uBurst,uSize,uPix,uD;varying vec3 vC;
+  vertexShader:`attribute vec3 aStart,aN,aN1,aN2,aP1,aP2,aCol,aC1,aC2,aSzs,aBrs;attribute float aSeed,aDust;
+  uniform float uT,uBurst,uSize,uPix,uD,uM,uFrom,uTo,uCy;varying vec3 vC;
+  vec3 PP(vec3 a,vec3 b,vec3 c,float i){return i<-.5?aStart:(i<.5?a:(i<1.5?b:c));}
+  vec3 QQ(vec3 a,vec3 b,vec3 c,float i){return i<.5?a:(i<1.5?b:c);}
+  float FF(vec3 v,float i){return i<.5?v.x:(i<1.5?v.y:v.z);}
   void main(){
-    float p=clamp((uP-aSeed*.45)/.55,0.,1.);p=p*p*(3.-2.*p);p=mix(p,1.,aDust);
-    vec3 x=mix(aStart,position,p);
-    x+=(1.-p)*.6*vec3(sin(uT*1.3+aSeed*40.),cos(uT*1.1+aSeed*31.),sin(uT*.9+aSeed*23.));
+    float p=clamp((uM-aSeed*.45)/.55,0.,1.);p=p*p*(3.-2.*p);p=mix(p,1.,aDust);
+    vec3 A=PP(position,aP1,aP2,uFrom),B=PP(position,aP1,aP2,uTo);
+    vec3 x=mix(A,B,p);
+    float fc0=step(uFrom,-.5);
+    float scat=sin(3.14159*p)*(1.-fc0)*(1.-aDust);
+    x+=scat*(aStart-vec3(0.,-2.5,0.))*.4;
+    x+=(fc0*(1.-p)+scat*.5)*.6*vec3(sin(uT*1.3+aSeed*40.),cos(uT*1.1+aSeed*31.),sin(uT*.9+aSeed*23.));
     float b=sin(uT*1.55);
-    vec3 c=vec3(0.);
+    vec3 c=vec3(0.,uCy,0.);
     x=c+(x-c)*(1.+.025*b*(1.-aDust));
     x+=.012*vec3(sin(uT*2.+aSeed*90.),cos(uT*2.3+aSeed*70.),sin(uT*1.7+aSeed*50.));
     x.y+=aDust*sin(uT*.3+aSeed*20.)*.3;
     x+=normalize(aStart+.001)*uBurst*(1.5+aSeed*2.)*(1.-aDust);
     vec4 mv=modelViewMatrix*vec4(x,1.);
-    gl_PointSize=uSize*uPix*aSz*(.6+aSeed*.8)*(1.+.2*b*(1.-aDust)+aDust*.6)/(-mv.z);
-    vec3 nv=mat3(modelViewMatrix)*aN;nv/=max(length(nv),1e-4);float hasN=step(.01,length(aN));float fc=dot(nv,normalize(-mv.xyz));float dm=mix(1.,mix(.18,1.,smoothstep(-.15,.25,fc)),hasN);vC=aCol*aBright*(.85+.3*b)*.8*dm;
+    gl_PointSize=uSize*uPix*mix(FF(aSzs,uFrom),FF(aSzs,uTo),p)*(.6+aSeed*.8)*(1.+.2*b*(1.-aDust)+aDust*.6)/(-mv.z);
+    vec3 nn=mix(QQ(aN,aN1,aN2,uFrom),QQ(aN,aN1,aN2,uTo),p);
+    vec3 nv=mat3(modelViewMatrix)*nn;nv/=max(length(nv),1e-4);float hasN=step(.01,length(nn));
+    float fc=dot(nv,normalize(-mv.xyz));float rimK=mix(step(.5,uFrom)*step(uFrom,1.5),step(.5,uTo)*step(uTo,1.5),p);float dm=mix(1.,mix(.18,1.,smoothstep(-.15,.25,fc)),hasN)*(1.+1.6*pow(1.-clamp(abs(fc),0.,1.),3.)*rimK*hasN);
+    vec3 cc=mix(QQ(aCol,aC1,aC2,uFrom),QQ(aCol,aC1,aC2,uTo),p);
+    vec3 Lg=normalize(vec3(-.45,.55,.7));vec3 Vv=normalize(-mv.xyz);
+    float lam=max(dot(nv,Lg),0.);float spec=pow(max(dot(reflect(-Lg,nv),Vv),0.),20.);
+    float shd=mix(1.,.5+.6*lam,rimK*hasN);
+    vC=cc*mix(FF(aBrs,uFrom),FF(aBrs,uTo),p)*(.85+.3*b)*.8*dm*shd+vec3(1.,.55,.6)*spec*rimK*hasN*.9;
     gl_Position=projectionMatrix*mv;}`,
   fragmentShader:`varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);a*=a;gl_FragColor=vec4(vC*a*1.6,a);}`
 });
@@ -250,16 +339,30 @@ cv.addEventListener('dblclick',()=>volverFrente());
 cv.addEventListener('pointerdown',e=>down={x:e.clientX,y:e.clientY,t:performance.now()});
 cv.addEventListener('pointerup',e=>{if(down&&Math.hypot(e.clientX-down.x,e.clientY-down.y)<7&&performance.now()-down.t<350&&CFG.soplarAlTocar)burst=1;down=null;});
 
-let t0=null,clock=new THREE.Clock(),T=0;
+let t0=null,clock=new THREE.Clock(),T=0,cyCur=0;const cy={cur:0,nxt:0,phase:'hold',t:0};
+let tk=0;
+function nuevaFrase(i){const el=document.getElementById('txt'),s=[CFG.mensaje,CFG.mensajeCorazon,CFG.mensajeNombre][i]||'',my=++tk;el.textContent='';el.style.opacity=1;let k=0;(function f(){if(my!==tk)return;el.textContent=s.slice(0,++k);if(k<s.length)setTimeout(f,55);})();}
 (function loop(){
   requestAnimationFrame(loop);
   const dt=clock.getDelta();T+=dt;burst*=Math.exp(-dt*1.7);
   mat.uniforms.uT.value=T;mat.uniforms.uD.value=cam.position.distanceTo(ctl.target);mat.uniforms.uBurst.value=burst;
   mat.uniforms.uP.value=t0===null?0:Math.min(1,(performance.now()-t0)/7500);
+  const U=mat.uniforms;
+  if(t0===null){U.uM.value=0;U.uFrom.value=-1;U.uTo.value=FIGS[0];}
+  else if(U.uP.value<1){U.uFrom.value=-1;U.uTo.value=FIGS[0];U.uM.value=U.uP.value;cy.t=T;}
+  else if(cy.phase==='hold'){
+    U.uFrom.value=U.uTo.value=FIGS[cy.cur];U.uM.value=1;
+    if(CFG.ciclo&&FIGS.length>1&&T-cy.t>=CFG.duracionFigura){cy.phase='morph';cy.t=T;cy.nxt=(cy.cur+1)%FIGS.length;document.getElementById('txt').style.opacity=0;if(CFG.reorientarCamara)volverFrente(ANG[FIGS[cy.nxt]],CFG.duracionTransicion,1500);}
+  }else{
+    const m=Math.min(1,(T-cy.t)/Math.max(CFG.duracionTransicion,.1));
+    U.uFrom.value=FIGS[cy.cur];U.uTo.value=FIGS[cy.nxt];U.uM.value=m;
+    if(m>=1){cy.cur=cy.nxt;cy.phase='hold';cy.t=T;nuevaFrase(FIGS[cy.cur]);}
+  }
+  const tgtCy=(U.uTo.value===0)?0:CYH;cyCur+=(tgtCy-cyCur)*(1-Math.exp(-dt*3));U.uCy.value=cyCur;glow.position.y=cyCur;
   const pu=mat.uniforms.uP.value,bs=Math.sin(T*1.55);
   petalMat.uniforms.uT.value=T;petalMat.uniforms.uOn.value=Math.max(0,Math.min(1,(pu-0.9)*10));sparkMat.uniforms.uT.value=T;
-  glow.material.opacity=pu*pu*(0.75+0.25*bs);glow.scale.setScalar(3.3+0.25*bs);
-  if(ret){ret.t=Math.min(1,ret.t+dt/1.2);const e=ret.t*ret.t*(3-2*ret.t);let d=ang0-ret.f.theta;d=Math.atan2(Math.sin(d),Math.cos(d));
+  glow.material.opacity=pu*pu*(0.75+0.25*bs);glow.scale.setScalar(3.3+0.25*bs+1.4*(-cyCur/2.6));
+  if(ret){ret.t=Math.min(1,ret.t+dt/ret.dur);const e=ret.t*ret.t*(3-2*ret.t);let d=ret.th-ret.f.theta;d=Math.atan2(Math.sin(d),Math.cos(d));
     cam.position.setFromSpherical(new THREE.Spherical(ret.r,ret.f.phi+(Math.PI/2-ret.f.phi)*e,ret.f.theta+d*e)).add(ctl.target);cam.lookAt(ctl.target);if(ret.t>=1)ret=null;}
   ctl.update();renderer.render(scene,cam);
 })();
@@ -295,7 +398,7 @@ function typeText(el,s,sp,cb){let i=0;(function f(){el.textContent=s.slice(0,++i
 function open(){
   $('gate').classList.add('off');mb.style.display='block';$('front').style.display='block';startMusic();t0=performance.now();
   setTimeout(()=>{rotOK=true;if(CFG.giroAutomatico)ctl.autoRotate=true;},(7.5+CFG.esperaGiro)*1000);
-  setTimeout(()=>typeText($('to'),CFG.para,90,()=>typeText($('txt'),CFG.mensaje,55,()=>{
+  setTimeout(()=>typeText($('to'),CFG.para,90,()=>typeText($('txt'),[CFG.mensaje,CFG.mensajeCorazon,CFG.mensajeNombre][FIGS[0]],55,()=>{
     typeText($('sig'),CFG.firma,80);$('hint').style.opacity=0.7;setTimeout(()=>$('hint').style.opacity=0,7000);
   })),6500);
 }
