@@ -2,16 +2,16 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Hay algo para ti 🌹</title>
+<title>Hay algo para ti 🎁</title>
 <meta name="description" content="Toca para abrir una sorpresa hecha de partículas.">
 <!-- Vista previa al compartir el link (WhatsApp, Telegram, Facebook...). Cambia TU_USUARIO y TU_REPO si renombras el repositorio. -->
 <meta property="og:type" content="website">
-<meta property="og:title" content="Hay algo para ti 🌹">
+<meta property="og:title" content="Hay algo para ti 🎁">
 <meta property="og:description" content="Toca para abrir una sorpresa hecha de partículas.">
-<meta property="og:image" content="https://jam3s13.github.io/Proyect_rose/preview.jpg">
+<meta property="og:image" content="https://jam3s13.github.io/Para_ti_Sheyla/preview.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:url" content="https://jam3s13.github.io/Proyect_rose/">
+<meta property="og:url" content="https://jam3s13.github.io/Para_ti_Sheyla/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#050003">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%B9%3C/text%3E%3C/svg%3E">
@@ -43,9 +43,9 @@ button{padding:12px 34px;border-radius:24px;border:1px solid var(--red);backgrou
 </head>
 <body>
 <div id="gate"><div class="card">
-<div style="font-size:44px">🌹</div>
-<h1>Hay algo para ti</h1>
-<p>Escribe la fecha especial para abrirlo<br>(mejor con sonido 🎧)</p>
+<div style="font-size:44px">🥰</div>
+<h1>Un regalito especial</h1>
+<p>Ingresa la fecha en que el mundo se llenó de luz con tu llegada.<br><br>(No olvides subir el volumen 🎧)</p>
 <div class="row"><input id="d" type="number" inputmode="numeric" placeholder="Día" min="1" max="31"><input id="m" type="number" inputmode="numeric" placeholder="Mes" min="1" max="12"></div>
 <button id="go">Abrir</button>
 <div id="err"></div>
@@ -65,8 +65,8 @@ button{padding:12px 34px;border-radius:24px;border:1px solid var(--red);backgrou
 const CFG={
   dia:4, mes:3,                 // CLAVE: día y mes que debe escribir la persona
   para:"Para ti",                // NOMBRE / encabezado (ej: "Para María")
-  mensaje:"Cada pétalo de esta rosa guarda algo de lo que siento por ti.",  // TEXTO principal
-  firma:"Con cariño",            // firma final (ej: "Con amor, Carlos")
+  mensaje:"Una rosa eterna, tan intensa como tu belleza. Solo tú con tus recuerdos, podrás mantenerla viva.",  // TEXTO principal
+  firma:"Con mucho cariño",            // firma final (ej: "Con amor, Carlos")
   musica:"musica1.mp3",                     // "" = música suave generada por código; o el nombre de tu archivo, ej: "musica.mp3"
   colorFollaje:"#1faa4b",             // color del TALLO y las HOJAS. null = rojo original; ej: "#1faa4b" (verde)
   colorFlor:null,                // color de la FLOR. null = rojo original; ej: "#ff4fa0" (rosa)
@@ -74,22 +74,25 @@ const CFG={
   anguloCorazon:0,              // ÁNGULO DEL CORAZÓN al formarse, en grados (0 = de frente; 25-35 deja ver su volumen)
   anguloNombre:0,                // ÁNGULO DEL NOMBRE al formarse, en grados (0 = de frente, para leerlo bien)
   reorientarCamara:true,         // true = en cada cambio de figura la cámara gira suave a su ángulo; false = no mueve la cámara
-  grosorCorazon:0.7,               // grosor (volumen) del corazón: 0.7 más plano, 1.3 más inflado
+  grosorCorazon:1.3,               // grosor (volumen) del corazón: 0.7 más plano, 1.3 más inflado
   giroAutomatico:true,           // true = gira sola despacio; false = se queda quieta hasta que la muevas
-  esperaGiro:1,                  // segundos que espera, ya formada la rosa, antes de empezar a girar sola
-  velocidadGiro:1.5,             // velocidad del giro automático (0.3 = lento, 1.5 = rápido)
+  esperaGiro:0.2,                  // segundos que espera, ya formada la rosa, antes de empezar a girar sola
+  velocidadGiro:1.9,             // velocidad del giro automático (0.3 = lento, 1.5 = rápido)
   soplarAlTocar:true,            // true = al tocar la rosa se dispersan las partículas; false = la rosa no se altera
   petalosCaen:true,              // pétalos que caen despacio alrededor de la rosa
   cantidadPetalos:26,            // cuántos pétalos a la vez (en celular se usan menos)
   chispasAlTocar:true,           // chispas de luz que siguen el dedo o el mouse (no alteran la rosa)
   // --- Ciclo de figuras: las partículas se desordenan y forman la siguiente figura ---
   ciclo:true,                    // true = cambia de figura solo; false = se queda en la primera
-  figuras:["rosa","corazon","nombre"],  // orden del ciclo. Puedes quitar o reordenar (ej: ["corazon","nombre"])
+  figuras:["rosa","nombre"],  // orden del ciclo. Puedes quitar o reordenar (ej: ["corazon","nombre"])
   duracionFigura:20,             // segundos que se queda cada figura formada
-  duracionTransicion:8,          // segundos que tardan en desordenarse y formar la siguiente
+  duracionTransicion:5,          // segundos que tardan en desordenarse y formar la siguiente
   nombre:"Sheyla",               // NOMBRE que se forma con partículas (letra cursiva)
+  escrituraNombre:true,          // true = el nombre se ESCRIBE de izquierda a derecha; false = se forma de golpe
+  duracionEscritura:5,           // segundos que tarda en escribirse el nombre (menos = más rápido, más = más lento)
+  nombreSinGiro:true,            // true = mientras está el nombre la cámara no gira sola
   mensajeCorazon:"Mi corazón late por ti.",              // frase mientras se ve el corazón
-  mensajeNombre:"Este nombre lo escribo con cariño.",    // frase mientras se ve el nombre
+  mensajeNombre:"Feliz Navidad. Deseo de corazón que todas tus metas se hagan realidad en este nuevo año.",    // frase mientras se ve el nombre
   colorCorazon:null,             // null = rojo original; ej: "#ff4fa0"
   colorNombre:null               // null = rojo original; ej: "#ff7a90"
 };
@@ -132,25 +135,27 @@ const FIGS=(CFG.figuras||['rosa']).map(n=>FIGIDX[n]).filter(v=>v!==undefined);
 if(!FIGS.length)FIGS.push(0);
 const idxS=[];for(let i=0;i<N;i++)if(!dust[i])idxS.push(i);
 const NSH=idxS.length,CYH=-2.6;
+let penPts=[];
 const P1=new Float32Array(pos),P2=new Float32Array(pos),C1=new Float32Array(col),C2=new Float32Array(col),N1=new Float32Array(nrm),N2=new Float32Array(nrm);
 const SZ=new Float32Array(N*3),BR=new Float32Array(N*3);
 for(let i=0;i<N;i++){SZ[i*3]=SZ[i*3+1]=SZ[i*3+2]=szs[i];BR[i*3]=BR[i*3+1]=BR[i*3+2]=bri[i];}
 function genCorazon(){
   const HQ=(()=>{const bn=atob(HEART_B64),u=new Uint8Array(bn.length);for(let i=0;i<bn.length;i++)u[i]=bn.charCodeAt(i);return u;})();
   const NX=HEART_NX,NY=HEART_NY,dx=2*HEART_XR/(NX-1),dy=1/(NY-1),hm=HEART_HMAX,S=3.2,GR=CFG.grosorCorazon||1;
-  const hh=(i,j)=>(i<0||j<0||i>=NX||j>=NY)?0:HQ[j*NX+i]/255*hm;
-  const cells=[];for(let j=0;j<NY;j++)for(let i=0;i<NX;i++)if(HQ[j*NX+i]>0)cells.push(j*NX+i);
-  const cc=hex2(CFG.colorCorazon)||[1,0.1,0.16];
+  const H=(i,j)=>(i<0||j<0||i>=NX||j>=NY)?0:HQ[j*NX+i]/255*hm;
+  const cells=[];for(let j=-1;j<NY;j++)for(let i=-1;i<NX;i++)if(H(i,j)>0||H(i+1,j)>0||H(i,j+1)>0||H(i+1,j+1)>0)cells.push(i,j);
+  const nc=cells.length/2,cc=hex2(CFG.colorCorazon)||[1,0.1,0.16];
   let k=0,guard=0;
-  while(k<NSH&&guard++<NSH*60){
-    const c=cells[Math.floor(Math.random()*cells.length)],i=c%NX,j=(c/NX)|0;
-    const gx=(hh(i+1,j)-hh(i-1,j))/(2*dx),gy=(hh(i,j+1)-hh(i,j-1))/(2*dy),sa=Math.sqrt(1+gx*gx+gy*gy);
-    if(Math.random()>sa/10)continue;                       // densidad pareja sobre la superficie
-    const sg=Math.random()<.5?1:-1,x=-HEART_XR+(i+Math.random()-.5)*dx,y=(j+Math.random()-.5)*dy,z=sg*hh(i,j)*GR;
-    const nl=Math.hypot(gx,gy,1/GR)||1,id=idxS[k++],o=id*3,v=.85+.3*Math.random();
-    P1[o]=x*S;P1[o+1]=CYH+(y-.46)*S;P1[o+2]=z*S;
-    N1[o]=-gx/nl;N1[o+1]=-gy/nl;N1[o+2]=sg/GR/nl;
-    C1[o]=cc[0]*v;C1[o+1]=cc[1]*v;C1[o+2]=cc[2]*v;
+  while(k<NSH&&guard++<NSH*160){
+    const q=Math.floor(Math.random()*nc)*2,i=cells[q],j=cells[q+1],u=Math.random(),v=Math.random();
+    const h00=H(i,j),h10=H(i+1,j),h01=H(i,j+1),h11=H(i+1,j+1);
+    const h=(h00*(1-u)+h10*u)*(1-v)+(h01*(1-u)+h11*u)*v;
+    const gx=((h10-h00)*(1-v)+(h11-h01)*v)/dx*GR,gy=((h01-h00)*(1-u)+(h11-h10)*u)/dy*GR;
+    if(Math.random()>Math.sqrt(1+gx*gx+gy*gy)/24)continue;      // densidad pareja sobre toda la superficie, borde incluido
+    const sg=Math.random()<.5?1:-1,x=-HEART_XR+(i+u)*dx,y=(j+v)*dy,nl=Math.hypot(gx,gy,1),id=idxS[k++],o=id*3,vv=.85+.3*Math.random();
+    P1[o]=x*S;P1[o+1]=CYH+(y-.46)*S;P1[o+2]=sg*h*GR*S;
+    N1[o]=-gx/nl;N1[o+1]=-gy/nl;N1[o+2]=sg/nl;
+    C1[o]=cc[0]*vv;C1[o+1]=cc[1]*vv;C1[o+2]=cc[2]*vv;
     SZ[o+1]=.95;BR[o+1]=1.05;
   }
 }
@@ -179,6 +184,9 @@ function genNombre(){
       C2[o]=cc[0];C2[o+1]=cc[1];C2[o+2]=cc[2];SZ[o+2]=.45;BR[o+2]=.3;
     }
   }
+  let x0=1e9,x1=-1e9;const tmp=[];
+  for(let k=0;k<nName;k++){const o=idxS[k]*3,x=P2[o];if(x<x0)x0=x;if(x>x1)x1=x;if(k%40===0)tmp.push([x,P2[o+1],P2[o+2]]);}
+  tmp.sort((a,b)=>a[0]-b[0]);penPts=tmp;mat.uniforms.uNx0.value=x0;mat.uniforms.uNx1.value=x1;
 }
 genCorazon();
 const fontReady=(async()=>{try{const ff=new FontFace('NombreCursiva','url(data:font/woff;base64,'+FONT_B64+')');await ff.load();document.fonts.add(ff);}catch(e){}})();
@@ -212,15 +220,18 @@ function volverFrente(th,dur,resume){ctl.autoRotate=false;clearTimeout(idleT);co
   idleT=setTimeout(()=>{if(rotOK&&CFG.giroAutomatico)ctl.autoRotate=true;},(resume||7000)+(dur||1.2)*1000);}
 
 const mat=new THREE.ShaderMaterial({
-  uniforms:{uP:{value:0},uT:{value:0},uBurst:{value:0},uSize:{value:mobile?18:16},uPix:{value:dpr},uD:{value:8},uM:{value:0},uFrom:{value:-1},uTo:{value:FIGS[0]},uCy:{value:0}},
+  uniforms:{uP:{value:0},uT:{value:0},uBurst:{value:0},uSize:{value:mobile?18:16},uPix:{value:dpr},uD:{value:8},uM:{value:0},uFrom:{value:-1},uTo:{value:FIGS[0]},uCy:{value:0},uWrite:{value:1},uNx0:{value:-1.7},uNx1:{value:1.7}},
   transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
   vertexShader:`attribute vec3 aStart,aN,aN1,aN2,aP1,aP2,aCol,aC1,aC2,aSzs,aBrs;attribute float aSeed,aDust;
-  uniform float uT,uBurst,uSize,uPix,uD,uM,uFrom,uTo,uCy;varying vec3 vC;
-  vec3 PP(vec3 a,vec3 b,vec3 c,float i){return i<-.5?aStart:(i<.5?a:(i<1.5?b:c));}
+  uniform float uT,uBurst,uSize,uPix,uD,uM,uFrom,uTo,uCy,uWrite,uNx0,uNx1;varying vec3 vC;float gW;vec3 gCl;
+  vec3 PP(vec3 a,vec3 b,vec3 c,float i){return i<-.5?aStart:(i<.5?a:(i<1.5?b:mix(gCl,c,gW)));}
   vec3 QQ(vec3 a,vec3 b,vec3 c,float i){return i<.5?a:(i<1.5?b:c);}
   float FF(vec3 v,float i){return i<.5?v.x:(i<1.5?v.y:v.z);}
   void main(){
     float p=clamp((uM-aSeed*.45)/.55,0.,1.);p=p*p*(3.-2.*p);p=mix(p,1.,aDust);
+    float aWv=clamp((aP2.x-uNx0)/max(uNx1-uNx0,.001)+(aSeed-.5)*.04,0.,1.);
+    gW=clamp((uWrite*1.16-aWv)/.12,0.,1.);gCl=vec3(0.,-2.6,0.)+(aStart-vec3(0.,-2.5,0.))*.55;
+    float isN=step(1.5,uTo);float inf=sin(3.14159*gW)*isN;
     vec3 A=PP(position,aP1,aP2,uFrom),B=PP(position,aP1,aP2,uTo);
     vec3 x=mix(A,B,p);
     float fc0=step(uFrom,-.5);
@@ -234,7 +245,7 @@ const mat=new THREE.ShaderMaterial({
     x.y+=aDust*sin(uT*.3+aSeed*20.)*.3;
     x+=normalize(aStart+.001)*uBurst*(1.5+aSeed*2.)*(1.-aDust);
     vec4 mv=modelViewMatrix*vec4(x,1.);
-    gl_PointSize=uSize*uPix*mix(FF(aSzs,uFrom),FF(aSzs,uTo),p)*(.6+aSeed*.8)*(1.+.2*b*(1.-aDust)+aDust*.6)/(-mv.z);
+    gl_PointSize=uSize*uPix*(1.+.7*inf)*mix(FF(aSzs,uFrom),FF(aSzs,uTo),p)*(.6+aSeed*.8)*(1.+.2*b*(1.-aDust)+aDust*.6)/(-mv.z);
     vec3 nn=mix(QQ(aN,aN1,aN2,uFrom),QQ(aN,aN1,aN2,uTo),p);
     vec3 nv=mat3(modelViewMatrix)*nn;nv/=max(length(nv),1e-4);float hasN=step(.01,length(nn));
     float fc=dot(nv,normalize(-mv.xyz));float rimK=mix(step(.5,uFrom)*step(uFrom,1.5),step(.5,uTo)*step(uTo,1.5),p);float dm=mix(1.,mix(.18,1.,smoothstep(-.15,.25,fc)),hasN)*(1.+1.6*pow(1.-clamp(abs(fc),0.,1.),3.)*rimK*hasN);
@@ -242,7 +253,7 @@ const mat=new THREE.ShaderMaterial({
     vec3 Lg=normalize(vec3(-.45,.55,.7));vec3 Vv=normalize(-mv.xyz);
     float lam=max(dot(nv,Lg),0.);float spec=pow(max(dot(reflect(-Lg,nv),Vv),0.),20.);
     float shd=mix(1.,.5+.6*lam,rimK*hasN);
-    vC=cc*mix(FF(aBrs,uFrom),FF(aBrs,uTo),p)*(.85+.3*b)*.8*dm*shd+vec3(1.,.55,.6)*spec*rimK*hasN*.9;
+    vC=cc*mix(FF(aBrs,uFrom),FF(aBrs,uTo),p)*(.85+.3*b)*.8*dm*shd*(1.+1.6*inf)*mix(1.,.45+.55*gW,isN*p)+vec3(1.,.55,.6)*spec*rimK*hasN*.9;
     gl_Position=projectionMatrix*mv;}`,
   fragmentShader:`varying vec3 vC;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,0.,d);a*=a;gl_FragColor=vec4(vC*a*1.6,a);}`
 });
@@ -317,6 +328,15 @@ function spark(cx,cy,n){
   const dir=new THREE.Vector3(nx,ny,.5).unproject(cam).sub(cam.position).normalize();
   const fw=ctl.target.clone().sub(cam.position),D=fw.length();fw.normalize();
   const p=cam.position.clone().add(dir.multiplyScalar(D/dir.dot(fw)));
+  emitSpark(p,n);
+}
+function penSparks(w){
+  if(!CFG.chispasAlTocar||!penPts.length)return;
+  const x=mat.uniforms.uNx0.value+w*(mat.uniforms.uNx1.value-mat.uniforms.uNx0.value);
+  let lo=0,hi=penPts.length-1;while(lo<hi){const m=(lo+hi)>>1;if(penPts[m][0]<x)lo=m+1;else hi=m;}
+  for(let k=0;k<2;k++){const q=penPts[Math.min(penPts.length-1,Math.max(0,lo+Math.floor((Math.random()-.5)*14)))];emitSpark(new THREE.Vector3(q[0],q[1],q[2]),1);}
+}
+function emitSpark(p,n){
   for(let k=0;k<n;k++){
     const i=(spI++)%NSP;
     spO[i*3]=p.x+(Math.random()-.5)*.08;spO[i*3+1]=p.y+(Math.random()-.5)*.08;spO[i*3+2]=p.z+(Math.random()-.5)*.08;
@@ -349,15 +369,21 @@ function nuevaFrase(i){const el=document.getElementById('txt'),s=[CFG.mensaje,CF
   mat.uniforms.uP.value=t0===null?0:Math.min(1,(performance.now()-t0)/7500);
   const U=mat.uniforms;
   if(t0===null){U.uM.value=0;U.uFrom.value=-1;U.uTo.value=FIGS[0];}
-  else if(U.uP.value<1){U.uFrom.value=-1;U.uTo.value=FIGS[0];U.uM.value=U.uP.value;cy.t=T;}
+  else if(U.uP.value<1){U.uFrom.value=-1;U.uTo.value=FIGS[0];U.uM.value=U.uP.value;cy.t=T;const wn=(FIGS[0]===2&&CFG.escrituraNombre);cy.phase=wn?'write':'hold';U.uWrite.value=wn?0:1;}
+  else if(cy.phase==='write'){
+    U.uFrom.value=U.uTo.value=2;U.uM.value=1;
+    const w=Math.min(1,(T-cy.t)/Math.max(CFG.duracionEscritura,.2));U.uWrite.value=w;penSparks(w);
+    if(w>=1){cy.phase='hold';cy.t=T;}
+  }
   else if(cy.phase==='hold'){
-    U.uFrom.value=U.uTo.value=FIGS[cy.cur];U.uM.value=1;
+    U.uFrom.value=U.uTo.value=FIGS[cy.cur];U.uM.value=1;U.uWrite.value=1;
     if(CFG.ciclo&&FIGS.length>1&&T-cy.t>=CFG.duracionFigura){cy.phase='morph';cy.t=T;cy.nxt=(cy.cur+1)%FIGS.length;document.getElementById('txt').style.opacity=0;if(CFG.reorientarCamara)volverFrente(ANG[FIGS[cy.nxt]],CFG.duracionTransicion,1500);}
   }else{
     const m=Math.min(1,(T-cy.t)/Math.max(CFG.duracionTransicion,.1));
-    U.uFrom.value=FIGS[cy.cur];U.uTo.value=FIGS[cy.nxt];U.uM.value=m;
-    if(m>=1){cy.cur=cy.nxt;cy.phase='hold';cy.t=T;nuevaFrase(FIGS[cy.cur]);}
+    U.uFrom.value=FIGS[cy.cur];U.uTo.value=FIGS[cy.nxt];U.uM.value=m;U.uWrite.value=(FIGS[cy.nxt]===2&&CFG.escrituraNombre)?0:1;
+    if(m>=1){cy.cur=cy.nxt;cy.phase=(FIGS[cy.cur]===2&&CFG.escrituraNombre)?'write':'hold';cy.t=T;nuevaFrase(FIGS[cy.cur]);}
   }
+  if(CFG.nombreSinGiro&&((cy.phase!=='morph'&&FIGS[cy.cur]===2)||(cy.phase==='morph'&&FIGS[cy.nxt]===2)))ctl.autoRotate=false;
   const tgtCy=(U.uTo.value===0)?0:CYH;cyCur+=(tgtCy-cyCur)*(1-Math.exp(-dt*3));U.uCy.value=cyCur;glow.position.y=cyCur;
   const pu=mat.uniforms.uP.value,bs=Math.sin(T*1.55);
   petalMat.uniforms.uT.value=T;petalMat.uniforms.uOn.value=Math.max(0,Math.min(1,(pu-0.9)*10));sparkMat.uniforms.uT.value=T;
@@ -404,7 +430,7 @@ function open(){
 }
 $('go').onclick=()=>{
   if(+$('d').value===CFG.dia&&+$('m').value===CFG.mes)open();
-  else{const c=document.querySelector('.card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('err').textContent='Esa no es la fecha… inténtalo otra vez 🌹';}
+  else{const c=document.querySelector('.card');c.classList.remove('shake');void c.offsetWidth;c.classList.add('shake');$('err').textContent='Esa no es la fecha… inténtalo otra vez 😛';}
 };
 ['d','m'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('go').click();}));
 </script>
